@@ -1,23 +1,44 @@
 ---
 layout: post
-title: OMNeT++ Development Environment for VS Code 1.0
+title: VS Code Support for OMNeT++
 category: Software
-details-url: https://marketplace.visualstudio.com/items?itemName=opensim.omnetpp-vscode
 excerpt: |
-    We are happy to announce the first stable release of the OMNeT++ Development
-    Environment, a Visual Studio Code extension for the NED, MSG and INI languages.
-    It contains a complete language server built on tree-sitter grammars, and works
-    without an OMNeT++ installation: the built-in NED types and the configuration
-    option registry are bundled. The current version is 1.0.2, available from the
-    VS Code Marketplace, the Open VSX Registry, and the GitHub releases page.
+    Many OMNeT++ users write their models in Visual Studio Code instead of the
+    Eclipse-based OMNeT++ IDE, but so far VS Code has given them little help with
+    NED, MSG and INI files. The new OMNeT++ Development Environment extension
+    changes that. It brings full NED, MSG and INI editing to VS Code, together with
+    cross-language navigation and refactoring, a graphical NED preview, and the
+    Sequence Chart and Event Log tools. It does not replace the OMNeT++ IDE, which
+    continues to ship with OMNeT++. It gives users who prefer VS Code proper support
+    in the editor they already use. To install it, search for "OMNeT++" in the
+    Extensions view of VS Code.
 ---
-We are happy to announce the first stable release of the OMNeT++ Development
-Environment, a Visual Studio Code extension for the NED, MSG and INI languages.
-It contains a complete language server built on tree-sitter grammars, and works
-without an OMNeT++ installation: the built-in NED types and the configuration
-option registry are bundled. The current version is 1.0.2, available from the
-[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=opensim.omnetpp-vscode),
-the [Open VSX Registry](https://open-vsx.org/extension/opensim/omnetpp-vscode), and as a
+Over the past years, more and more OMNeT++ users have moved their model
+development to Visual Studio Code. Some already use it for the rest of their
+work, some prefer its lightweight editing and remote development features, and
+some want to use the AI coding assistants that are built around it. Until now,
+they had good C++ support there but little or no help with NED, MSG and INI
+files, which are what actually make up an OMNeT++ model.
+
+We want to support these users, so we are releasing the first stable version of
+the **OMNeT++ Development Environment**, a VS Code extension for the NED, MSG
+and INI languages.
+
+The extension is not a replacement for the Eclipse-based OMNeT++ IDE. The IDE
+continues to ship with OMNeT++ and is still the place for features like the
+graphical NED editor and the Analysis Tool. The extension is an additional
+option, so that you get first-class OMNeT++ support whichever editor you choose.
+
+Under the hood it is a complete language server built on tree-sitter grammars.
+It works without an OMNeT++ installation because the built-in NED types and the
+configuration option registry are bundled.
+
+To install it, open the Extensions view in VS Code (Ctrl+Shift+X, or Cmd+Shift+X
+on macOS), search for "OMNeT++", and click Install. The same works in VSCodium,
+Cursor and other VS Code-compatible editors. These get their extensions from the
+[Open VSX Registry](https://open-vsx.org/extension/opensim/omnetpp-vscode) instead
+of Microsoft's [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=opensim.omnetpp-vscode),
+and the extension is published on both. For offline installation, download the
 `.vsix` file from the [GitHub releases page](https://github.com/omnetpp/omnetpp-vscode/releases/latest).
 
 Highlights:
@@ -31,7 +52,9 @@ Highlights:
 * **Impact analysis**: a "Used By" view, reference counts, and "Show Impact" to see
   what breaks if you change a type.
 * **Graphical NED preview** with the same icons, display strings and auto-layout as
-  the Eclipse-based IDE, with SVG/PNG export.
+  the Eclipse-based IDE, with SVG/PNG export. The preview is read-only, which matches
+  how NED is mostly written in practice: as text, with the graphical view serving to
+  check structure and layout.
 * **Sequence Chart and Event Log** for `.elog` files, ported from the Eclipse-based
   IDE. They handle multi-gigabyte event logs and can follow a running simulation.
 * **NED documentation generation** in HTML, Markdown or reStructuredText format.
